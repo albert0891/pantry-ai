@@ -36,6 +36,24 @@ const FORM_ROW_CLASS =
 // Without a max, browsers accept years longer than four digits, which is not a valid CalendarDate.
 const MAX_EXPIRY_DATE = '9999-12-31';
 
+type VoiceStatus = 'idle' | 'listening' | 'parsing';
+
+const VOICE_BUTTON: Record<VoiceStatus, { label: string; className: string }> = {
+  idle: {
+    label: 'Tap to Smart Voice Fill',
+    className:
+      'bg-stone-50 hover:bg-stone-100 text-stone-600 border-stone-200 hover:border-stone-300',
+  },
+  listening: { label: 'Listening...', className: 'bg-rose-50 text-rose-600 border-rose-200' },
+  parsing: { label: 'Parsing...', className: 'bg-amber-50 text-amber-700 border-amber-300' },
+};
+
+function getVoiceStatus(isListening: boolean, isParsing: boolean): VoiceStatus {
+  if (isListening) return 'listening';
+  if (isParsing) return 'parsing';
+  return 'idle';
+}
+
 export interface ItemFormData {
   id?: string;
   name: string;
@@ -68,6 +86,7 @@ export function ItemFormDialog({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [categorizeError, setCategorizeError] = useState<string | null>(null);
   const { categorizeItem, parseVoiceInput } = useItemAssistant();
+  const voiceButton = VOICE_BUTTON[getVoiceStatus(isListening, isParsingVoice)];
   // Identifies the latest AI suggestion request. The AI can take several seconds, so
   // an answer is dropped if the form has moved on (see cancelAutoCategorize).
   const categorizeRequestId = useRef(0);
@@ -204,24 +223,14 @@ export function ItemFormDialog({
               type="button"
               onClick={handleVoiceInput}
               disabled={isListening || isParsingVoice}
-              className={`w-full flex items-center justify-center gap-2.5 h-12 rounded-xl transition-colors shadow-sm border font-semibold text-sm ${
-                isListening
-                  ? 'bg-rose-50 text-rose-600 border-rose-200'
-                  : isParsingVoice
-                    ? 'bg-amber-50 text-amber-700 border-amber-300'
-                    : 'bg-stone-50 hover:bg-stone-100 text-stone-600 border-stone-200 hover:border-stone-300'
-              }`}
+              className={`w-full flex items-center justify-center gap-2.5 h-12 rounded-xl transition-colors shadow-sm border font-semibold text-sm ${voiceButton.className}`}
             >
               {isParsingVoice ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
                 <Mic className={`w-4 h-4 ${isListening ? 'animate-pulse' : ''}`} />
               )}
-              {isListening
-                ? 'Listening...'
-                : isParsingVoice
-                  ? 'Parsing...'
-                  : 'Tap to Smart Voice Fill'}
+              {voiceButton.label}
             </button>
 
             {errorMsg && (

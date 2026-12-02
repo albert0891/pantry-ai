@@ -455,3 +455,10 @@
 
 - The login page heading and subheading no longer pick their text with nested ternaries inside JSX (against the "No JSX hardcoding" rule in `CLAUDE.md`). The text for each mode now lives in `AUTH_MODE_COPY`, a `Record<AuthMode, { title, description }>` above the component, and the JSX reads `AUTH_MODE_COPY[mode].title`. Because the record is keyed by `AuthMode`, TypeScript fails the build if a new mode is added without its text. Same text on screen.
   - Verified: lint (0 warnings), `tsc --noEmit`, 174 tests. In the browser the sign-in and sign-up headings match the old text, with no horizontal scroll at 320, 375 and 1280px. The verification heading was not opened, because reaching it needs a real sign-up. The footer link still uses a ternary; it renders different elements per mode, so it was left alone.
+
+## 2026-12-01
+
+### Completed:
+
+- The voice fill button in the item form no longer picks its colors and wording with nested ternaries inside JSX. Its three states (idle, listening, parsing) are now a `VoiceStatus` type, the text and classes for each live in `VOICE_BUTTON` above the component, and `getVoiceStatus` turns the two booleans into one status, with listening first as before. Same look and text.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 174 tests. In the browser the idle button shows the same text and colors at 320, 375 and 1280px, the text fits, no horizontal scroll, no console errors. The listening and parsing states were not shown, because they need the microphone. Nothing was saved.
