@@ -462,3 +462,11 @@
 
 - The voice fill button in the item form no longer picks its colors and wording with nested ternaries inside JSX. Its three states (idle, listening, parsing) are now a `VoiceStatus` type, the text and classes for each live in `VOICE_BUTTON` above the component, and `getVoiceStatus` turns the two booleans into one status, with listening first as before. Same look and text.
   - Verified: lint (0 warnings), `tsc --noEmit`, 174 tests. In the browser the idle button shows the same text and colors at 320, 375 and 1280px, the text fits, no horizontal scroll, no console errors. The listening and parsing states were not shown, because they need the microphone. Nothing was saved.
+
+## 2026-12-02
+
+### Completed:
+
+- The mobile bottom nav now tells screen readers which tab is current. The active tab was shown only by color; it now also gets `aria-current="page"`, set by the same `activeTab` check that picks the color. No visual change.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 174 tests. In the browser at 320 and 375px the Pantry tab carries `aria-current="page"` and the others do not, with no horizontal scroll. The nav is hidden at 1280px (`sm:hidden`), also with no horizontal scroll. Opened My Recipes from the nav; nothing was saved.
+  - Noticed, not changed: `page.tsx` only ever sets `mobileNavTab` to `'home'`. My Recipes opens as a dialog, so the Recipes tab never becomes current, and the `'recipes'` and `'add'` values are never used.
