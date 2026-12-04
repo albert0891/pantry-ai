@@ -470,3 +470,11 @@
 - The mobile bottom nav now tells screen readers which tab is current. The active tab was shown only by color; it now also gets `aria-current="page"`, set by the same `activeTab` check that picks the color. No visual change.
   - Verified: lint (0 warnings), `tsc --noEmit`, 174 tests. In the browser at 320 and 375px the Pantry tab carries `aria-current="page"` and the others do not, with no horizontal scroll. The nav is hidden at 1280px (`sm:hidden`), also with no horizontal scroll. Opened My Recipes from the nav; nothing was saved.
   - Noticed, not changed: `page.tsx` only ever sets `mobileNavTab` to `'home'`. My Recipes opens as a dialog, so the Recipes tab never becomes current, and the `'recipes'` and `'add'` values are never used.
+
+## 2026-12-03
+
+### Completed:
+
+- The desktop category filter pills now tell screen readers which one is selected. The selected pill was shown only by color; each pill now has `aria-pressed`, true for the active filter, set by the same check that picks the color. No visual change. (Committed in Hawaii time; it was just after midnight on 2026-12-04 in New York.)
+  - Verified: lint (0 warnings), `tsc --noEmit`, 174 tests. At 1280px "All" starts pressed, clicking Dairy moves `aria-pressed` to Dairy and filters the board, and clicking All moves it back. The pills are hidden below `md`, and there is no horizontal scroll at 320, 375 or 1280px. No console errors. Nothing was saved.
+  - Not changed: the mobile filter is a select with no label of its own; it only shows the current value.

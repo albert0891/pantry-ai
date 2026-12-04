@@ -145,6 +145,7 @@ export function KanbanBoard({
             <button
               key={filter.id}
               onClick={() => setActiveFilter(filter.id)}
+              aria-pressed={activeFilter === filter.id}
               className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors whitespace-nowrap snap-center shadow-sm border ${
                 activeFilter === filter.id
                   ? 'bg-amber-700 text-white border-amber-800'
