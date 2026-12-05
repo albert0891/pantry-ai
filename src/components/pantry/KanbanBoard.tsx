@@ -125,7 +125,10 @@ export function KanbanBoard({
       {/* Mobile Filter (Select) */}
       <div className="md:hidden px-4 mb-4">
         <Select value={activeFilter} onValueChange={(val) => setActiveFilter(val || 'ALL')}>
-          <SelectTrigger className="w-full h-10 bg-white border-stone-200 shadow-sm focus-visible:ring-amber-600 rounded-xl font-bold text-stone-700">
+          <SelectTrigger
+            aria-label="Filter by category"
+            className="w-full h-10 bg-white border-stone-200 shadow-sm focus-visible:ring-amber-600 rounded-xl font-bold text-stone-700"
+          >
             <SelectValue>{CATEGORY_FILTERS.find((f) => f.id === activeFilter)?.label}</SelectValue>
           </SelectTrigger>
           <SelectContent className="bg-white border-stone-200 rounded-xl shadow-xl">

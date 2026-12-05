@@ -478,3 +478,10 @@
 - The desktop category filter pills now tell screen readers which one is selected. The selected pill was shown only by color; each pill now has `aria-pressed`, true for the active filter, set by the same check that picks the color. No visual change. (Committed in Hawaii time; it was just after midnight on 2026-12-04 in New York.)
   - Verified: lint (0 warnings), `tsc --noEmit`, 174 tests. At 1280px "All" starts pressed, clicking Dairy moves `aria-pressed` to Dairy and filters the board, and clicking All moves it back. The pills are hidden below `md`, and there is no horizontal scroll at 320, 375 or 1280px. No console errors. Nothing was saved.
   - Not changed: the mobile filter is a select with no label of its own; it only shows the current value.
+
+## 2026-12-04
+
+### Completed:
+
+- Gave the mobile category filter a name. It is a select with no label next to it, so a screen reader announced only its current value (for example "All"). Its trigger now has `aria-label="Filter by category"`; the selected value is still shown and announced. No visual change.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 174 tests. At 320px the select is named "Filter by category", its list stays inside the viewport, and picking Dairy filters the board and keeps the name; it was set back to All. At 375px the trigger text fits and nothing scrolls sideways. The select is hidden at 1280px, also with no horizontal scroll. No console errors. Nothing was saved.
