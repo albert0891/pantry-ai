@@ -485,3 +485,12 @@
 
 - Gave the mobile category filter a name. It is a select with no label next to it, so a screen reader announced only its current value (for example "All"). Its trigger now has `aria-label="Filter by category"`; the selected value is still shown and announced. No visual change.
   - Verified: lint (0 warnings), `tsc --noEmit`, 174 tests. At 320px the select is named "Filter by category", its list stays inside the viewport, and picking Dairy filters the board and keeps the name; it was set back to All. At 375px the trigger text fits and nothing scrolls sideways. The select is hidden at 1280px, also with no horizontal scroll. No console errors. Nothing was saved.
+
+## 2026-12-05
+
+### Completed:
+
+- The recipe dialog's Regenerate and Save buttons now have names on phones. Below `sm` they show only an icon, and their text was removed with `hidden` (`display: none`), so a screen reader announced just "button". The text is now `max-sm:sr-only`: visually hidden on small screens but still read out, and shown as before from `sm` up. The same change covers the "Generating..." and "Saved!" states. No visual change.
+  - First tried `sr-only sm:not-sr-only`, but `not-sr-only` resets `white-space` to `normal`, which wrapped "Save Recipe" onto two lines at 1280px. `max-sm:sr-only` only applies below `sm`, so there is nothing to undo on desktop.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 174 tests. Generated one recipe from Fuji Apples (one Groq call). At 320 and 375px the buttons stay 50px icon buttons, the action bar stays inside the viewport, and the label spans are 1px `absolute` with their text still present; "Generating..." showed the same way while loading. At 1280px "Regenerate" and "Save Recipe" are on one line. No horizontal scroll at any width, no console errors apart from the dev server's hot-reload socket. Did not press Save or Regenerate, so nothing was saved.
+  - Not checked: the browser tool's accessibility tree does not count visually hidden text (it also shows the dialog's built-in "Close" button, which uses the same pattern, as unnamed), and no real screen reader was used.

@@ -205,7 +205,7 @@ export function AIRecipeManager({
                   className="h-12 bg-stone-50 text-stone-400 border border-stone-200 rounded-full font-bold px-4 sm:px-6 transition-all shrink-0 sm:shrink"
                 >
                   <Loader2 size={20} className="sm:mr-2 animate-spin shrink-0" />
-                  <span className="hidden sm:inline">Generating...</span>
+                  <span className="max-sm:sr-only">Generating...</span>
                 </Button>
               </>
             ) : recipeResult ? (
@@ -216,7 +216,7 @@ export function AIRecipeManager({
                   className="h-12 bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-200 rounded-full font-bold px-4 sm:px-6 transition-colors shrink-0 sm:shrink"
                 >
                   <RefreshCw size={20} className="sm:mr-2 shrink-0" />
-                  <span className="hidden sm:inline">Regenerate</span>
+                  <span className="max-sm:sr-only">Regenerate</span>
                 </Button>
                 <Button
                   onClick={handleSaveRecipe}
@@ -229,12 +229,12 @@ export function AIRecipeManager({
                   {savedRecipeId ? (
                     <>
                       <Check size={20} className="sm:mr-2 shrink-0" />
-                      <span className="hidden sm:inline text-base">Saved!</span>
+                      <span className="max-sm:sr-only text-base">Saved!</span>
                     </>
                   ) : (
                     <>
                       <Heart size={20} className="sm:mr-2 shrink-0" />
-                      <span className="hidden sm:inline text-base">Save Recipe</span>
+                      <span className="max-sm:sr-only text-base">Save Recipe</span>
                     </>
                   )}
                 </Button>
