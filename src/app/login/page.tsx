@@ -90,7 +90,7 @@ export default function LoginPage() {
 
       await signIn({ username: email, password });
 
-      // 觸發全局狀態更新，AuthProvider 的路由保護會自動將我們導向首頁
+      // Refresh the global auth state; AuthProvider's route guard then redirects home.
       await refreshAuth();
     } catch (err: unknown) {
       setError(translateError(err, 'Sign in failed. Please check your credentials.'));

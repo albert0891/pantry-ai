@@ -82,21 +82,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     checkUser();
   }, []);
 
-  // 路由保護 (Route Guard)
+  // Route guard
   useEffect(() => {
     if (!isLoading) {
-      // 如果未登入且不在登入頁，強制跳轉到登入頁
+      // Signed out and not on the login page: send the user to /login.
       if (!user && pathname !== '/login') {
         router.push('/login');
       }
-      // 如果已登入但在登入頁，強制跳轉到首頁
+      // Signed in but still on the login page: send the user home.
       else if (user && pathname === '/login') {
         router.push('/');
       }
     }
   }, [user, isLoading, pathname, router]);
 
-  // 如果還在確認身份，先不渲染畫面以防止畫面閃爍
+  // While the session is still being checked, show a placeholder instead of the app to avoid a flash of the wrong page.
   if (isLoading) {
     return (
       <div className="min-h-screen bg-amber-50/50 flex items-center justify-center font-bold text-sky-600">

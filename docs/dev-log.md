@@ -501,3 +501,11 @@
   - Cause: Google Fonts sometimes answers with font URLs that have no file extension (`fonts.gstatic.com/l/font?kit=...`). Next.js 16.1.6 reads the extension from the URL with a regex, gets `null`, and crashes. Vercel's build machines got that kind of answer; local builds got normal `.woff2` URLs, which is why the pre-commit build passed.
   - Fix: upgraded `next` to 16.4.6. Checked every release from 16.1.6 to 16.5.0: 16.4.3 is the first whose `find-font-files-in-css.js` falls back to the CSS `format(...)` hint and then `woff2`. Only `next` was upgraded. Upgrading `eslint-config-next` too pulled in `eslint-plugin-react-hooks` 7.1.1, whose `set-state-in-effect` rule flags existing code in `ItemFormDialog.tsx` and `AuthProvider.tsx`, so it stays at 16.1.6 for now.
   - Verified: lint (0 warnings), `tsc --noEmit` after a clean `.next`, 174 tests, a clean production build. Fed an extensionless Google font line to both parsers: 16.1.6's regex returns `null`, 16.4.6 returns `woff2`. In the browser at 320, 375 and 1280px the board loads its items, Quicksand and Noto Sans TC load, the Add item dialog opens inside the viewport, and nothing scrolls sideways. No console errors apart from the dev server's hot-reload socket. Nothing was saved.
+
+## 2026-12-06
+
+### Completed:
+
+- Translated the last Chinese comments in app code into English, per the English-only rule in `CLAUDE.md`: the route guard comments in `AuthProvider.tsx` and the post-sign-in comment in `login/page.tsx`. The loading comment now says what the code does (it shows a "Verifying Identity..." placeholder, not nothing). Comments only; no behavior change. The Chinese examples inside the AI prompts are intentional and stay.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 174 tests. No browser check, since nothing rendered changed.
+  - Note: committed on 2026-12-07 with the date set back to 2026-12-06 by hand, as with 2026-11-23.
