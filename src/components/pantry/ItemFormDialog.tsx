@@ -22,6 +22,7 @@ import { X, Sparkles, Loader2, Mic } from 'lucide-react';
 import { useItemAssistant } from '@/hooks/useItemAssistant';
 import { CATEGORY_LIST, getCategoryDefinition } from '@/lib/constants/categories';
 import { ITEM_NAME_MAX_LENGTH } from '@/lib/constants/limits';
+import { getSpeechErrorMessage } from '@/lib/constants/speechErrors';
 
 const BOARD_STATE_LABELS: Record<string, string> = {
   TO_BUY: 'To Buy',
@@ -35,6 +36,9 @@ const FORM_ROW_CLASS =
   'grid grid-cols-[5rem_minmax(0,1fr)] gap-2 sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:gap-3';
 // Without a max, browsers accept years longer than four digits, which is not a valid CalendarDate.
 const MAX_EXPIRY_DATE = '9999-12-31';
+
+/** How long an error message stays under the voice button. */
+const ERROR_MESSAGE_MS = 5000;
 
 type VoiceStatus = 'idle' | 'listening' | 'parsing';
 
@@ -92,10 +96,17 @@ export function ItemFormDialog({
   const categorizeRequestId = useRef(0);
 
   // Server errors (e.g. rate limits) carry a user-facing message; show it for a few seconds.
-  const showError = (err: unknown, fallback: string) => {
-    setErrorMsg((err instanceof Error && err.message) || fallback);
-    setTimeout(() => setErrorMsg(null), 5000);
+  // One timer at a time, so an older error cannot hide a newer one early.
+  const errorTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const showMessage = (message: string) => {
+    clearTimeout(errorTimer.current);
+    setErrorMsg(message);
+    errorTimer.current = setTimeout(() => setErrorMsg(null), ERROR_MESSAGE_MS);
   };
+  const showError = (err: unknown, fallback: string) => {
+    showMessage((err instanceof Error && err.message) || fallback);
+  };
+  React.useEffect(() => () => clearTimeout(errorTimer.current), []);
 
   // A YYYY-MM-DD string, which is what input type="date" reads and writes. Empty means no date.
   const [expiryDate, setExpiryDate] = useState(initialData?.expiryDate || '');
@@ -184,6 +195,8 @@ export function ItemFormDialog({
       console.error('Speech recognition error', event.error);
       setIsListening(false);
       setIsParsingVoice(false);
+      const message = getSpeechErrorMessage(event.error);
+      if (message) showMessage(message);
     };
 
     recognition.onend = () => setIsListening(false);

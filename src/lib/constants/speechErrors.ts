@@ -1,0 +1,23 @@
+/**
+ * User-facing messages for the Web Speech API `error` codes.
+ * See https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognitionErrorEvent/error
+ * A null message means the error needs no message (the listening was stopped on purpose).
+ */
+const SPEECH_ERROR_MESSAGES: Record<string, string | null> = {
+  'not-allowed': 'Microphone access is blocked. Allow it in your browser settings.',
+  'service-not-allowed': 'Microphone access is blocked. Allow it in your browser settings.',
+  'no-speech': "Didn't hear anything. Please try again.",
+  'audio-capture': 'No microphone was found.',
+  network: 'Voice input needs an internet connection.',
+  aborted: null,
+};
+
+const FALLBACK_MESSAGE = 'Voice input failed. Please try again.';
+
+/** Maps a speech recognition error code to the message shown in the item form. */
+export function getSpeechErrorMessage(code: unknown): string | null {
+  if (typeof code === 'string' && Object.hasOwn(SPEECH_ERROR_MESSAGES, code)) {
+    return SPEECH_ERROR_MESSAGES[code];
+  }
+  return FALLBACK_MESSAGE;
+}

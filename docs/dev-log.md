@@ -516,3 +516,11 @@
 
 - Removed the unused bottom nav tab state. `page.tsx` kept `mobileNavTab` with the values `'home' | 'recipes' | 'add'`, but only ever set it to `'home'` (My Recipes and Add item open as dialogs), so the Recipes tab could never become current and tapping Pantry did nothing. The state and the `activeTab` prop are gone: Pantry is always the current page (`aria-current="page"`, same dark style), Recipes keeps its grey style, and the conditional class strings became plain ones. Tapping Pantry now smoothly scrolls the page back to the top, the usual behavior for the current tab in a mobile tab bar.
   - Verified: lint (0 warnings), `tsc --noEmit`, 174 tests. At 320px, scrolled the board down 252px and tapped Pantry: the page returned to the top. Recipes still opens My Recipes inside the viewport. At 375px Pantry carries `aria-current="page"` and the others do not, and nothing scrolls sideways. The nav is hidden at 1280px, also with no horizontal scroll. No console errors. Nothing was saved.
+
+## 2026-12-08
+
+### Completed:
+
+- Voice input failures now reach the user. When speech recognition failed (microphone blocked, nothing heard, no microphone), `ItemFormDialog` only logged `Speech recognition error` to the console and the form showed nothing. The new `getSpeechErrorMessage` in `src/lib/constants/speechErrors.ts` maps each Web Speech API error code to a short message, shown in the same place as the other form errors. `aborted` (listening stopped on purpose) stays silent, and unknown codes get a generic "Voice input failed" message.
+- Fixed the form's error timer. Every error started its own 5-second timer and none was cancelled, so an error shown 3 seconds after another one disappeared after only 2 seconds. The form now keeps one timer in a ref, restarts it for each new message, and clears it on unmount.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 179 tests (5 new in `speechErrors.test.ts`). In the browser, a fake `SpeechRecognition` that only fires errors stood in for the microphone, so no AI call was made. The longest message ("Microphone access is blocked...") wraps to two lines inside the Add item dialog at 320, 375 and 1280px with no sideways scroll. Two errors 3 seconds apart: the second was still shown at 5.5s and gone by 8.2s. `aborted` showed nothing. Not tested on a real phone microphone. Nothing was saved.
