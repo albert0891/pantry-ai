@@ -509,3 +509,10 @@
 - Translated the last Chinese comments in app code into English, per the English-only rule in `CLAUDE.md`: the route guard comments in `AuthProvider.tsx` and the post-sign-in comment in `login/page.tsx`. The loading comment now says what the code does (it shows a "Verifying Identity..." placeholder, not nothing). Comments only; no behavior change. The Chinese examples inside the AI prompts are intentional and stay.
   - Verified: lint (0 warnings), `tsc --noEmit`, 174 tests. No browser check, since nothing rendered changed.
   - Note: committed on 2026-12-07 with the date set back to 2026-12-06 by hand, as with 2026-11-23.
+
+## 2026-12-07
+
+### Completed:
+
+- Removed the unused bottom nav tab state. `page.tsx` kept `mobileNavTab` with the values `'home' | 'recipes' | 'add'`, but only ever set it to `'home'` (My Recipes and Add item open as dialogs), so the Recipes tab could never become current and tapping Pantry did nothing. The state and the `activeTab` prop are gone: Pantry is always the current page (`aria-current="page"`, same dark style), Recipes keeps its grey style, and the conditional class strings became plain ones. Tapping Pantry now smoothly scrolls the page back to the top, the usual behavior for the current tab in a mobile tab bar.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 174 tests. At 320px, scrolled the board down 252px and tapped Pantry: the page returned to the top. Recipes still opens My Recipes inside the viewport. At 375px Pantry carries `aria-current="page"` and the others do not, and nothing scrolls sideways. The nav is hidden at 1280px, also with no horizontal scroll. No console errors. Nothing was saved.

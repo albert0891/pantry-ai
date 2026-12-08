@@ -15,7 +15,6 @@ export default function DashboardPage() {
 
   // UI States
   const [searchQuery, setSearchQuery] = useState('');
-  const [mobileNavTab, setMobileNavTab] = useState<'home' | 'recipes' | 'add'>('home');
 
   // Dialog States
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
@@ -123,8 +122,7 @@ export default function DashboardPage() {
       </main>
 
       <MobileBottomNav
-        activeTab={mobileNavTab}
-        onGoHome={() => setMobileNavTab('home')}
+        onGoHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         onOpenAddDialog={handleOpenAddDialog}
         onOpenMyRecipes={() => setIsMyRecipesOpen(true)}
       />

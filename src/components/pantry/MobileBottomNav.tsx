@@ -7,23 +7,21 @@ interface MobileBottomNavProps {
   onOpenMyRecipes: () => void;
   onOpenAddDialog: () => void;
   onGoHome: () => void;
-  activeTab: 'home' | 'recipes' | 'add';
 }
 
 export function MobileBottomNav({
   onOpenMyRecipes,
   onOpenAddDialog,
   onGoHome,
-  activeTab,
 }: MobileBottomNavProps) {
   return (
     <div className="sm:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-stone-200 flex justify-around items-center pb-safe pt-2 pb-2 z-50 shadow-[0_-4px_15px_rgba(0,0,0,0.03)]">
       <button
         onClick={onGoHome}
-        aria-current={activeTab === 'home' ? 'page' : undefined}
-        className={`flex flex-col items-center p-2 transition-colors ${activeTab === 'home' ? 'text-stone-800' : 'text-stone-400 hover:text-stone-600'}`}
+        aria-current="page"
+        className="flex flex-col items-center p-2 transition-colors text-stone-800"
       >
-        <Home size={24} className={activeTab === 'home' ? 'fill-stone-200' : ''} />
+        <Home size={24} className="fill-stone-200" />
         <span className="text-[10px] font-semibold mt-1">Pantry</span>
       </button>
 
@@ -37,10 +35,9 @@ export function MobileBottomNav({
 
       <button
         onClick={onOpenMyRecipes}
-        aria-current={activeTab === 'recipes' ? 'page' : undefined}
-        className={`flex flex-col items-center p-2 transition-colors ${activeTab === 'recipes' ? 'text-stone-800' : 'text-stone-400 hover:text-stone-600'}`}
+        className="flex flex-col items-center p-2 transition-colors text-stone-400 hover:text-stone-600"
       >
-        <BookOpen size={24} className={activeTab === 'recipes' ? 'fill-stone-200' : ''} />
+        <BookOpen size={24} />
         <span className="text-[10px] font-semibold mt-1">Recipes</span>
       </button>
     </div>
