@@ -14,6 +14,10 @@ const SPEECH_ERROR_MESSAGES: Record<string, string | null> = {
 
 const FALLBACK_MESSAGE = 'Voice input failed. Please try again.';
 
+/** Shown when the browser has no Web Speech API (e.g. Firefox). */
+export const SPEECH_UNSUPPORTED_MESSAGE =
+  'Voice input is not supported in this browser. Please type the item instead.';
+
 /** Maps a speech recognition error code to the message shown in the item form. */
 export function getSpeechErrorMessage(code: unknown): string | null {
   if (typeof code === 'string' && Object.hasOwn(SPEECH_ERROR_MESSAGES, code)) {

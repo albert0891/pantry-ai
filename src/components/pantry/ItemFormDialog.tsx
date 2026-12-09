@@ -22,7 +22,7 @@ import { X, Sparkles, Loader2, Mic } from 'lucide-react';
 import { useItemAssistant } from '@/hooks/useItemAssistant';
 import { CATEGORY_LIST, getCategoryDefinition } from '@/lib/constants/categories';
 import { ITEM_NAME_MAX_LENGTH } from '@/lib/constants/limits';
-import { getSpeechErrorMessage } from '@/lib/constants/speechErrors';
+import { getSpeechErrorMessage, SPEECH_UNSUPPORTED_MESSAGE } from '@/lib/constants/speechErrors';
 
 const BOARD_STATE_LABELS: Record<string, string> = {
   TO_BUY: 'To Buy',
@@ -157,7 +157,7 @@ export function ItemFormDialog({
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      alert('Voice input is not supported in this browser.');
+      showMessage(SPEECH_UNSUPPORTED_MESSAGE);
       return;
     }
 
