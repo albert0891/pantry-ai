@@ -1,3 +1,6 @@
+/** Shown when listening ended without any words. */
+export const NO_SPEECH_MESSAGE = "Didn't hear anything. Please try again.";
+
 /**
  * User-facing messages for the Web Speech API `error` codes.
  * See https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognitionErrorEvent/error
@@ -6,7 +9,7 @@
 const SPEECH_ERROR_MESSAGES: Record<string, string | null> = {
   'not-allowed': 'Microphone access is blocked. Allow it in your browser settings.',
   'service-not-allowed': 'Microphone access is blocked. Allow it in your browser settings.',
-  'no-speech': "Didn't hear anything. Please try again.",
+  'no-speech': NO_SPEECH_MESSAGE,
   'audio-capture': 'No microphone was found.',
   network: 'Voice input needs an internet connection.',
   aborted: null,

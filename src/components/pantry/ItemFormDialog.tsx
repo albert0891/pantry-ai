@@ -22,7 +22,12 @@ import { X, Sparkles, Loader2, Mic } from 'lucide-react';
 import { useItemAssistant } from '@/hooks/useItemAssistant';
 import { CATEGORY_LIST, getCategoryDefinition } from '@/lib/constants/categories';
 import { ITEM_NAME_MAX_LENGTH } from '@/lib/constants/limits';
-import { getSpeechErrorMessage, SPEECH_UNSUPPORTED_MESSAGE } from '@/lib/constants/speechErrors';
+import {
+  getSpeechErrorMessage,
+  NO_SPEECH_MESSAGE,
+  SPEECH_UNSUPPORTED_MESSAGE,
+} from '@/lib/constants/speechErrors';
+import { getSpeechRecognition, readTranscript } from '@/lib/speech/recognition';
 
 const BOARD_STATE_LABELS: Record<string, string> = {
   TO_BUY: 'To Buy',
@@ -153,9 +158,7 @@ export function ItemFormDialog({
   };
 
   const handleVoiceInput = () => {
-    const SpeechRecognition =
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const SpeechRecognition = getSpeechRecognition();
     if (!SpeechRecognition) {
       showMessage(SPEECH_UNSUPPORTED_MESSAGE);
       return;
@@ -168,11 +171,14 @@ export function ItemFormDialog({
 
     recognition.onstart = () => setIsListening(true);
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    recognition.onresult = async (event: any) => {
+    recognition.onresult = async (event) => {
       recognition.stop();
       setIsListening(false);
-      const transcript = event.results[0][0].transcript;
+      const transcript = readTranscript(event);
+      if (!transcript) {
+        showMessage(NO_SPEECH_MESSAGE);
+        return;
+      }
 
       setIsParsingVoice(true);
       setErrorMsg(null);
@@ -190,8 +196,7 @@ export function ItemFormDialog({
       }
     };
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    recognition.onerror = (event: any) => {
+    recognition.onerror = (event) => {
       console.error('Speech recognition error', event.error);
       setIsListening(false);
       setIsParsingVoice(false);
