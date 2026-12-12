@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { ItemNameSchema, ParsedItemSchema, VALID_CATEGORIES, normalizeParsedItem } from '../pantry';
+import {
+  ItemNameSchema,
+  ItemQuantitySchema,
+  MoveAmountSchema,
+  ParsedItemSchema,
+  VALID_CATEGORIES,
+  normalizeParsedItem,
+} from '../pantry';
 import { ITEM_NAME_MAX_LENGTH } from '../../constants/limits';
 
 describe('ParsedItemSchema', () => {
@@ -129,5 +136,26 @@ describe('ItemNameSchema', () => {
   it('rejects blank and over-long names', () => {
     expect(ItemNameSchema.safeParse('   ').success).toBe(false);
     expect(ItemNameSchema.safeParse('a'.repeat(ITEM_NAME_MAX_LENGTH + 1)).success).toBe(false);
+  });
+});
+
+describe.each([
+  ['ItemQuantitySchema', ItemQuantitySchema],
+  ['MoveAmountSchema', MoveAmountSchema],
+])('%s', (_, schema) => {
+  it('accepts whole numbers from 1 up', () => {
+    expect(schema.parse(1)).toBe(1);
+    expect(schema.parse(12)).toBe(12);
+  });
+
+  it('rejects zero and negative numbers', () => {
+    expect(schema.safeParse(0).success).toBe(false);
+    expect(schema.safeParse(-3).success).toBe(false);
+  });
+
+  it('rejects fractions and non-numbers', () => {
+    expect(schema.safeParse(1.5).success).toBe(false);
+    expect(schema.safeParse('2').success).toBe(false);
+    expect(schema.safeParse(Number.NaN).success).toBe(false);
   });
 });

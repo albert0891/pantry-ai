@@ -6,7 +6,7 @@ import { generateRecipeWithAI } from '../lib/ai/recipeGenerator';
 import { categorizeItemWithAI, parseVoiceInputWithAI } from '../lib/ai/itemAssistant';
 import { enforceAiRateLimit } from '../lib/rateLimit/aiRateLimiter';
 import { AI_INPUT_LIMITS } from '../lib/constants/limits';
-import { ItemNameSchema } from '../lib/schemas/pantry';
+import { ItemNameSchema, ItemQuantitySchema, MoveAmountSchema } from '../lib/schemas/pantry';
 import { resolveUserToday, utcToCalendarDate } from '../lib/dates/calendarDate';
 import { CalendarDateScalar } from './scalars';
 import {
@@ -103,6 +103,7 @@ export const resolvers = {
     ) => {
       if (!context.userId) throw new Error('Unauthorized');
       const name = parseArgs(ItemNameSchema, args.name);
+      const quantity = parseArgs(ItemQuantitySchema, args.quantity);
       // Enterprise Pattern: Upsert guarantees the user exists before associating data to them.
       const user = await prisma.user.upsert({
         where: { cognitoId: context.userId },
@@ -113,7 +114,7 @@ export const resolvers = {
       return await prisma.pantryItem.create({
         data: {
           name,
-          quantity: args.quantity,
+          quantity,
           unit: args.unit,
           category: args.category || 'OTHER',
           boardState: args.boardState || 'TO_BUY',
@@ -137,6 +138,7 @@ export const resolvers = {
     ) => {
       const user = await ensureAuthenticatedUser(context);
       const name = parseArgs(ItemNameSchema, args.name);
+      const quantity = parseArgs(ItemQuantitySchema, args.quantity);
 
       const item = await prisma.pantryItem.findUnique({ where: { id: args.id } });
       if (!item || item.userId !== user.id) throw new Error('Forbidden');
@@ -145,7 +147,7 @@ export const resolvers = {
         where: { id: args.id },
         data: {
           name,
-          quantity: args.quantity,
+          quantity,
           unit: args.unit,
           category: args.category,
           expiryDate: args.expiryDate ?? null,
@@ -189,11 +191,12 @@ export const resolvers = {
       context: { userId?: string },
     ) => {
       const user = await ensureAuthenticatedUser(context);
+      const amount = parseArgs(MoveAmountSchema, args.amount);
 
       const sourceItem = await prisma.pantryItem.findUnique({ where: { id: args.id } });
       if (!sourceItem || sourceItem.userId !== user.id) throw new Error('Forbidden');
 
-      const moveAmount = Math.min(args.amount, sourceItem.quantity);
+      const moveAmount = Math.min(amount, sourceItem.quantity);
       const isFullMove = moveAmount >= sourceItem.quantity;
 
       // Look for an existing identical item in the target state to merge into

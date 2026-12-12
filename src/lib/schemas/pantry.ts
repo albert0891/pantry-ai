@@ -21,6 +21,15 @@ export const ItemNameSchema = z
   .min(1, 'Item name is required.')
   .max(ITEM_NAME_MAX_LENGTH, ITEM_NAME_TOO_LONG);
 
+/**
+ * Item quantity as stored on a PantryItem (add / edit). GraphQL's Int only checks for a
+ * whole number, so zero and negative values would otherwise reach the database.
+ */
+export const ItemQuantitySchema = z.number().int().min(1, 'Quantity must be at least 1.');
+
+/** How many units moveItem moves. A negative amount would add to the source item instead. */
+export const MoveAmountSchema = z.number().int().min(1, 'Amount to move must be at least 1.');
+
 export const ParsedItemSchema = z.object({
   name: z.coerce.string().trim().min(1, 'Name is required'),
   quantity: z.coerce.number().positive().optional(),
