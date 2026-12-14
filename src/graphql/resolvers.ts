@@ -58,8 +58,6 @@ export const resolvers = {
   CalendarDate: CalendarDateScalar,
 
   Query: {
-    hello: () => 'Hello from GraphQL in Next.js!',
-
     myPantryItems: async (
       _: unknown,
       args: Record<string, unknown>,

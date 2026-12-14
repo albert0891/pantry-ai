@@ -546,3 +546,10 @@
 
 - The API now rejects a zero or negative item quantity and move amount. GraphQL's `Int` only checks for a whole number, so `addPantryItem` and `editPantryItem` would store a quantity of `0` or `-5` if called directly (the form's `min="1"` only guards the UI). `moveItem` was worse: with `amount: -3`, `Math.min(-3, quantity)` is `-3`, so the source item went up by 3 and a target item with `-3` was created or merged. New `ItemQuantitySchema` and `MoveAmountSchema` in `src/lib/schemas/pantry.ts` (whole number, at least 1) run through `parseArgs` in all three resolvers, so a bad value fails as `BAD_USER_INPUT` before any database read or write. The UI only ever sends `1` or the item's own quantity, so normal use is unchanged.
   - Verified: lint (0 warnings), `tsc --noEmit`, 191 tests (6 new: both schemas accept 1 and 12 and reject 0, negatives, fractions, strings and `NaN`). No browser check, since nothing rendered changed; the resolvers were not called against the database.
+
+## 2026-12-13
+
+### Completed:
+
+- Removed the leftover `hello` query from the GraphQL schema and resolvers. It was scaffolding from the first GraphQL setup ("Hello from GraphQL in Next.js!"), nothing in the app or docs called it, and it was the only field anyone could query without signing in. A smaller public API is less to maintain and less to probe.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 191 tests. Against the dev server, `{ hello }` now fails GraphQL validation with a 400. After a fresh reload of the signed-in demo board, its one GraphQL request returned 200 and the items loaded, with no console errors from that load. Nothing was saved.

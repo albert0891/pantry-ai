@@ -85,7 +85,6 @@ export const typeDefs = gql`
 
   # The root Query type defines all GET operations (Read)
   type Query {
-    hello: String
     myPantryItems: [PantryItem!]!
     myRecipes: [Recipe!]!
   }
