@@ -553,3 +553,10 @@
 
 - Removed the leftover `hello` query from the GraphQL schema and resolvers. It was scaffolding from the first GraphQL setup ("Hello from GraphQL in Next.js!"), nothing in the app or docs called it, and it was the only field anyone could query without signing in. A smaller public API is less to maintain and less to probe.
   - Verified: lint (0 warnings), `tsc --noEmit`, 191 tests. Against the dev server, `{ hello }` now fails GraphQL validation with a 400. After a fresh reload of the signed-in demo board, its one GraphQL request returned 200 and the items loaded, with no console errors from that load. Nothing was saved.
+
+## 2026-12-14
+
+### Completed:
+
+- The mobile board tabs (To Buy / In Pantry / Consumed) now tell screen readers which one is current. They showed it only with color and an underline, so a screen reader announced three identical buttons. Each tab now has `aria-pressed`, matching the desktop category pills, which already used it. Not the full `role="tab"` pattern: that promises arrow-key movement and linked tab panels, which these buttons don't have, and a half-built tab widget is worse than honest toggle buttons.
+  - Verified: lint (0 warnings), `tsc --noEmit`. At 320px only In Pantry is pressed on load, and tapping Consumed then To Buy moves `aria-pressed` with the selection. At 375px the tabs are not clipped (`scrollWidth` equals `clientWidth`) and nothing scrolls sideways. At 1280px the mobile tabs are hidden and the desktop pills are unchanged. No new console errors. Not tested with a real screen reader. Nothing was saved.

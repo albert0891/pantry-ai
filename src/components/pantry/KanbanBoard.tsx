@@ -110,6 +110,7 @@ export function KanbanBoard({
             <button
               key={`tab-${col.id}`}
               onClick={() => goToTab(col.id)}
+              aria-pressed={activeTab === col.id}
               className={`flex-1 py-3 text-sm font-bold text-center border-b-2 transition-colors flex items-center justify-center gap-1 ${
                 activeTab === col.id
                   ? 'border-amber-700 text-amber-700'
