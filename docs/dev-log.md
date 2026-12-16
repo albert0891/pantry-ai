@@ -567,3 +567,10 @@
 
 - The mobile bottom bar (Pantry / Add item / Recipes) is now a `<nav aria-label="Main">` instead of a plain `<div>`. Screen reader users move around a page by landmarks (banner, main, navigation), and the bar was not one, so it could only be reached by stepping through every card on the board. It is the app's only `<nav>`, so the name "Main" is unique. Same classes, so it looks and lays out the same.
   - Verified: lint (0 warnings), `tsc --noEmit`. The browser's accessibility tree now lists `navigation "Main"`. At 320 and 375px the bar is still fixed to the bottom edge at full width and 76px tall, with the same three buttons and no sideways scroll. At 1280px it stays hidden (`display: none`). No console errors. Not tested with a real screen reader. Nothing was saved.
+
+## 2026-12-16
+
+### Completed:
+
+- Each delete button in My Recipes now names its recipe for screen readers (`aria-label="Delete <recipe title>"`). Before, every card's trash icon was announced only through its `title`, "Delete recipe", so with several recipes a screen reader user heard the same button over and over and could not tell which recipe it would delete. This matches the item cards, whose checkbox and menu button already name their item. The `title` tooltip for mouse users is unchanged.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 191 tests. The demo account has no saved recipes, so two fake recipes (one with a long title) were written into the browser's Apollo cache only, never to the database. The accessibility tree showed `button "Delete Milk Custard"`, and the long title came through whole. At 320 and 375px the buttons stay inside the dialog with no sideways scroll; at 1280px the dialog is 700px wide with no overflow. Tapping the button still opens "Delete Recipe?" for the right recipe; it was cancelled, and a reload cleared the fake data. Not tested with a real screen reader. Nothing was saved.

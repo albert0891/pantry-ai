@@ -275,6 +275,7 @@ export function AIRecipeManager({
                     className="absolute top-3 right-3 text-stone-400 hover:text-rose-600 hover:bg-rose-50 h-8 w-8 rounded-full opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
                     onClick={() => setRecipeToDelete(recipe)}
                     title="Delete recipe"
+                    aria-label={`Delete ${recipe.title}`}
                   >
                     <Trash2 size={16} />
                   </Button>
