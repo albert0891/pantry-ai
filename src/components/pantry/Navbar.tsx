@@ -111,6 +111,7 @@ export function Navbar({
           <Button
             variant="ghost"
             onClick={() => setIsGuideOpen(true)}
+            aria-label="Guide"
             className="flex items-center gap-1.5 font-bold text-white hover:bg-white/20 rounded-full px-4 transition-colors"
           >
             <HelpCircle size={18} /> <span className="hidden lg:inline">Guide</span>

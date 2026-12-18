@@ -574,3 +574,10 @@
 
 - Each delete button in My Recipes now names its recipe for screen readers (`aria-label="Delete <recipe title>"`). Before, every card's trash icon was announced only through its `title`, "Delete recipe", so with several recipes a screen reader user heard the same button over and over and could not tell which recipe it would delete. This matches the item cards, whose checkbox and menu button already name their item. The `title` tooltip for mouse users is unchanged.
   - Verified: lint (0 warnings), `tsc --noEmit`, 191 tests. The demo account has no saved recipes, so two fake recipes (one with a long title) were written into the browser's Apollo cache only, never to the database. The accessibility tree showed `button "Delete Milk Custard"`, and the long title came through whole. At 320 and 375px the buttons stay inside the dialog with no sideways scroll; at 1280px the dialog is 700px wide with no overflow. Tapping the button still opens "Delete Recipe?" for the right recipe; it was cancelled, and a reload cleared the fake data. Not tested with a real screen reader. Nothing was saved.
+
+## 2026-12-17
+
+### Completed:
+
+- The desktop navbar's Guide button now has a name at every width (`aria-label="Guide"`). Its "Guide" text is `hidden lg:inline`, so between 640px and 1023px (tablets, small laptop windows) the button showed only the help icon. The icon is `aria-hidden` and the button had no `title`, so screen readers announced just "button" with no hint of what it does. The mobile navbar's Guide button already had a name through its `title`. The label matches the visible text at `lg`, so voice-control users can still say "click Guide".
+  - Verified: lint (0 warnings), `tsc --noEmit`. At 800px the accessibility tree shows `button "Guide"` with no visible text, and clicking it still opens the welcome guide. At 1280px the button shows its "Guide" text as before. At 375 and 320px the mobile navbar is unchanged, with no sideways scroll. No console errors. Not tested with a real screen reader. Nothing was saved.
