@@ -581,3 +581,10 @@
 
 - The desktop navbar's Guide button now has a name at every width (`aria-label="Guide"`). Its "Guide" text is `hidden lg:inline`, so between 640px and 1023px (tablets, small laptop windows) the button showed only the help icon. The icon is `aria-hidden` and the button had no `title`, so screen readers announced just "button" with no hint of what it does. The mobile navbar's Guide button already had a name through its `title`. The label matches the visible text at `lg`, so voice-control users can still say "click Guide".
   - Verified: lint (0 warnings), `tsc --noEmit`. At 800px the accessibility tree shows `button "Guide"` with no visible text, and clicking it still opens the welcome guide. At 1280px the button shows its "Guide" text as before. At 375 and 320px the mobile navbar is unchanged, with no sideways scroll. No console errors. Not tested with a real screen reader. Nothing was saved.
+
+## 2026-12-18
+
+### Completed:
+
+- The move buttons on each item card now name their item for screen readers, for example `aria-label="Consume all Fuji Apples"`. They are icon-only chevrons whose only name was their `title` ("Consume All", "Return All to To Buy"…), the same on every card, so a screen reader user going down the board heard three "Consume All" buttons in a row with nothing saying which item each one moves. Same idea as the recipe delete buttons on 2026-12-16, and it matches the card's checkbox and menu button, which already name the item. The `title` tooltips stay.
+  - Verified: lint (0 warnings), `tsc --noEmit`. Before the reload, the accessibility tree had three identical `button "Consume All"`; after it, the demo board's seven move buttons each had their own name (`Move all Eggs to In Pantry`, `Consume all Whole Milk`…). The Consumed column was empty, so "Move all … back to In Pantry" was checked in the code only; it uses the same pattern. The buttons were not clicked, because moving an item writes to the database. At 320, 375 and 1280px the cards look the same, the buttons are still 32×32px, and nothing scrolls sideways. No console errors. Not tested with a real screen reader. Nothing was saved.

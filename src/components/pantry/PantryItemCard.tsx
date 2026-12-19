@@ -108,6 +108,7 @@ export function PantryItemCard({
                 className="h-8 w-8 text-stone-400 hover:text-stone-700 hover:bg-stone-100 rounded-full transition-colors"
                 onClick={() => onMove(item.id, item.quantity, 'TO_BUY')}
                 title="Return All to To Buy"
+                aria-label={`Return all ${item.name} to To Buy`}
               >
                 <ChevronsLeft size={16} />
               </Button>
@@ -117,6 +118,7 @@ export function PantryItemCard({
                 className="h-8 w-8 text-stone-400 hover:text-stone-700 hover:bg-stone-100 rounded-full transition-colors"
                 onClick={() => onMove(item.id, item.quantity, 'CONSUMED')}
                 title="Consume All"
+                aria-label={`Consume all ${item.name}`}
               >
                 <ChevronsRight size={16} />
               </Button>
@@ -131,6 +133,7 @@ export function PantryItemCard({
                 className="h-8 w-8 text-stone-400 hover:text-stone-700 hover:bg-stone-100 rounded-full transition-colors"
                 onClick={() => onMove(item.id, item.quantity, 'IN_PANTRY')}
                 title="Move All back to In Pantry"
+                aria-label={`Move all ${item.name} back to In Pantry`}
               >
                 <ChevronsLeft size={16} />
               </Button>
@@ -145,6 +148,7 @@ export function PantryItemCard({
                 className="h-8 w-8 text-stone-400 hover:text-stone-700 hover:bg-stone-100 rounded-full transition-colors"
                 onClick={() => onMove(item.id, item.quantity, 'IN_PANTRY')}
                 title="Move All to In Pantry"
+                aria-label={`Move all ${item.name} to In Pantry`}
               >
                 <ChevronsRight size={16} />
               </Button>
