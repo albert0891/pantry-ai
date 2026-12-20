@@ -177,7 +177,10 @@ export function AIRecipeManager({
                 </div>
               </div>
             ) : recipeError ? (
-              <div className="text-rose-600 bg-rose-50 border border-rose-200 p-4 rounded-lg font-mono text-sm break-words">
+              <div
+                role="alert"
+                className="text-rose-600 bg-rose-50 border border-rose-200 p-4 rounded-lg font-mono text-sm break-words"
+              >
                 Generation failed:
                 <br />
                 <br />
