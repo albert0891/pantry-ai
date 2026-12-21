@@ -13,6 +13,7 @@ import {
 import { PantryItemCard } from './PantryItemCard';
 import { useSwipe } from '@/hooks/useSwipe';
 import { CATEGORY_LIST } from '@/lib/constants/categories';
+import { formatItemCount } from '@/lib/text/itemCount';
 
 const COLUMNS = [
   { id: 'TO_BUY', title: 'To Buy' },
@@ -193,7 +194,7 @@ export function KanbanBoard({
                       variant="secondary"
                       className="bg-white shadow-sm text-stone-600 font-bold border-stone-200"
                     >
-                      {colItems.length} items
+                      {formatItemCount(colItems.length)}
                     </Badge>
                   </div>
 

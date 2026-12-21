@@ -595,3 +595,10 @@
 
 - A failed AI recipe ("Generation failed: …" in the Inspire Me dialog) is now announced by screen readers: the error box has `role="alert"`. Before, the dialog swapped from "Crafting the perfect recipe..." to the error without a sound, so a screen reader user kept waiting with no sign that it had failed. Generation can take several seconds and depends on Groq, so failure is a real path, not an edge case. Only the error box is a live region; the recipe itself is not, because reading a whole recipe aloud unasked would be noise.
   - Verified: lint (0 warnings), `tsc --noEmit`, 191 tests. In the browser, `fetch` was wrapped inside the page so the `generateRecipe` request got a fake GraphQL error and never reached the server or Groq (no quota used). After selecting Fuji Apples and tapping Inspire Me, the accessibility tree showed `alert "Generation failed: …"` inside the dialog. At 320, 375 and 1280px the error box stays inside the dialog with no sideways scroll. The selection is local state only; a reload removed the fake `fetch`. Not tested with a real screen reader. Nothing was saved.
+
+## 2026-12-20
+
+### Completed:
+
+- The desktop column badges now say "1 item" instead of "1 items". The word was hard-coded as plural. The choice moved into `formatItemCount` (`src/lib/text/itemCount.ts`), so the JSX stays free of conditions and the rule has unit tests. No `Intl.PluralRules` or i18n library: the UI is English only, and English needs one rule.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 195 tests (4 new: 0, 1, 2 and 21). At 1280px the demo board shows "1 item", "3 items" and "0 items", and with the Dairy filter In Pantry changes to "1 item". At 375px the badges are hidden and the tabs still show plain numbers; nothing scrolls sideways at 320, 375 or 1280px. No console errors. Nothing was saved.
