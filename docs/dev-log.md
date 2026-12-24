@@ -609,3 +609,11 @@
 
 - Errors on the login page (wrong password, passwords that don't match, expired code…) are now announced by screen readers: the red box has `role="alert"`. Before, it appeared above the form while focus stayed on the submit button below it, so a screen reader user pressed Sign In and heard nothing. All three forms (sign in, sign up, verify email) share this one box, so one attribute covers every error. Same fix as the recipe error on 2026-12-19. The green success box is unchanged.
   - Verified: lint (0 warnings), `tsc --noEmit`, 195 tests. In the browser, submitting the sign-up form with two different dummy passwords showed `alert "Passwords do not match"` in the accessibility tree. The page rejects that itself, and a guard on `fetch` confirmed no request left the machine, so no account was created. At 320, 375 and 1280px the box fits inside the card with no sideways scroll. No console errors. Errors returned by AWS were not triggered; they use the same box. Not tested with a real screen reader.
+
+## 2026-12-24
+
+### Completed:
+
+- Scrolling the mobile board no longer switches tabs by accident. `useSwipe` compared only the horizontal positions, so a long vertical scroll whose thumb drifted more than 50px sideways counted as a swipe. A swipe must now also travel further sideways than up or down. The decision moved into a pure function, `getSwipeDirection` (`src/lib/gestures/swipe.ts`), so it has unit tests and the hook only tracks the finger.
+- Also fixed: a swipe that started at the very left edge was ignored, because the hook checked `!touchStart` and an x of 0 is falsy. It now stores a point object or `null`.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 205 tests (10 new). In the browser with simulated touch events, before the fix a 300px vertical scroll with 60px of drift moved In Pantry to Consumed or To Buy; after it, the tab stays. Checked at 320 and 375px: left and right swipes and an edge swipe switch tabs; a 40px swipe and a tap do not. At 1280px all three columns show as before. No sideways scroll, no console errors. Not tested on a real phone. Nothing was saved.

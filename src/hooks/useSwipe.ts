@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getSwipeDirection, type TouchPoint } from '@/lib/gestures/swipe';
 
 interface UseSwipeProps {
   onSwipeLeft?: () => void;
@@ -6,36 +7,30 @@ interface UseSwipeProps {
   minSwipeDistance?: number;
 }
 
+function readTouchPoint(e: React.TouchEvent): TouchPoint {
+  const touch = e.targetTouches[0];
+  return { x: touch.clientX, y: touch.clientY };
+}
+
 export function useSwipe({ onSwipeLeft, onSwipeRight, minSwipeDistance = 50 }: UseSwipeProps) {
-  const [touchStart, setTouchStart] = useState<number | null>(null);
-  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+  const [touchStart, setTouchStart] = useState<TouchPoint | null>(null);
+  const [touchEnd, setTouchEnd] = useState<TouchPoint | null>(null);
 
-  const onTouchStart = (e: React.TouchEvent | TouchEvent) => {
+  const onTouchStart = (e: React.TouchEvent) => {
     setTouchEnd(null);
-    setTouchStart((e as React.TouchEvent).targetTouches ? (e as React.TouchEvent).targetTouches[0].clientX : (e as TouchEvent).touches[0].clientX);
+    setTouchStart(readTouchPoint(e));
   };
 
-  const onTouchMove = (e: React.TouchEvent | TouchEvent) => {
-    setTouchEnd((e as React.TouchEvent).targetTouches ? (e as React.TouchEvent).targetTouches[0].clientX : (e as TouchEvent).touches[0].clientX);
+  const onTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(readTouchPoint(e));
   };
 
-  const onTouchEndEvent = () => {
+  const onTouchEnd = () => {
     if (!touchStart || !touchEnd) return;
-    const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > minSwipeDistance;
-    const isRightSwipe = distance < -minSwipeDistance;
-
-    if (isLeftSwipe && onSwipeLeft) {
-      onSwipeLeft();
-    }
-    if (isRightSwipe && onSwipeRight) {
-      onSwipeRight();
-    }
+    const direction = getSwipeDirection(touchStart, touchEnd, minSwipeDistance);
+    if (direction === 'left') onSwipeLeft?.();
+    if (direction === 'right') onSwipeRight?.();
   };
 
-  return {
-    onTouchStart,
-    onTouchMove,
-    onTouchEnd: onTouchEndEvent
-  };
+  return { onTouchStart, onTouchMove, onTouchEnd };
 }
