@@ -179,7 +179,10 @@ export default function LoginPage() {
 
           <CardContent>
             {error && (
-              <div className="mb-5 p-3 bg-red-50 border border-red-200 text-red-600 rounded-lg text-sm font-semibold text-center">
+              <div
+                role="alert"
+                className="mb-5 p-3 bg-red-50 border border-red-200 text-red-600 rounded-lg text-sm font-semibold text-center"
+              >
                 {error}
               </div>
             )}

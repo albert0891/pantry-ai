@@ -602,3 +602,10 @@
 
 - The desktop column badges now say "1 item" instead of "1 items". The word was hard-coded as plural. The choice moved into `formatItemCount` (`src/lib/text/itemCount.ts`), so the JSX stays free of conditions and the rule has unit tests. No `Intl.PluralRules` or i18n library: the UI is English only, and English needs one rule.
   - Verified: lint (0 warnings), `tsc --noEmit`, 195 tests (4 new: 0, 1, 2 and 21). At 1280px the demo board shows "1 item", "3 items" and "0 items", and with the Dairy filter In Pantry changes to "1 item". At 375px the badges are hidden and the tabs still show plain numbers; nothing scrolls sideways at 320, 375 or 1280px. No console errors. Nothing was saved.
+
+## 2026-12-23
+
+### Completed:
+
+- Errors on the login page (wrong password, passwords that don't match, expired code…) are now announced by screen readers: the red box has `role="alert"`. Before, it appeared above the form while focus stayed on the submit button below it, so a screen reader user pressed Sign In and heard nothing. All three forms (sign in, sign up, verify email) share this one box, so one attribute covers every error. Same fix as the recipe error on 2026-12-19. The green success box is unchanged.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 195 tests. In the browser, submitting the sign-up form with two different dummy passwords showed `alert "Passwords do not match"` in the accessibility tree. The page rejects that itself, and a guard on `fetch` confirmed no request left the machine, so no account was created. At 320, 375 and 1280px the box fits inside the card with no sideways scroll. No console errors. Errors returned by AWS were not triggered; they use the same box. Not tested with a real screen reader.
