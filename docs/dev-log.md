@@ -617,3 +617,10 @@
 - Scrolling the mobile board no longer switches tabs by accident. `useSwipe` compared only the horizontal positions, so a long vertical scroll whose thumb drifted more than 50px sideways counted as a swipe. A swipe must now also travel further sideways than up or down. The decision moved into a pure function, `getSwipeDirection` (`src/lib/gestures/swipe.ts`), so it has unit tests and the hook only tracks the finger.
 - Also fixed: a swipe that started at the very left edge was ignored, because the hook checked `!touchStart` and an x of 0 is falsy. It now stores a point object or `null`.
   - Verified: lint (0 warnings), `tsc --noEmit`, 205 tests (10 new). In the browser with simulated touch events, before the fix a 300px vertical scroll with 60px of drift moved In Pantry to Consumed or To Buy; after it, the tab stays. Checked at 320 and 375px: left and right swipes and an edge swipe switch tabs; a 40px swipe and a tap do not. At 1280px all three columns show as before. No sideways scroll, no console errors. Not tested on a real phone. Nothing was saved.
+
+## 2026-12-25
+
+### Completed:
+
+- The green message on the login page no longer follows the user to another form. After verifying an email, "Verification successful! Please sign in." stayed on screen when the user tapped "Sign up", so the Create Account form told them to sign in. The two links that change form cleared the error but not the success message. Both now call one `switchMode` function that changes the form and clears both messages, so a new link cannot forget one of them.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 205 tests. In the browser, the AWS sign-up and verify responses were faked inside the page, so no request left the machine and no account was created. Before the fix the green message stayed on the Create Account form; after it, the message shows once on the sign-in form after verifying and disappears when the form changes. The red error still clears too. Same result at 320, 375 and 1280px, with no sideways scroll and no console errors. Not tested with a real AWS account.

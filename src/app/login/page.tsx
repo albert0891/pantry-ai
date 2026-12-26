@@ -37,6 +37,13 @@ export default function LoginPage() {
   const [successMsg, setSuccessMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Messages belong to the form that produced them, so both are cleared when the user changes form.
+  const switchMode = (nextMode: AuthMode) => {
+    setMode(nextMode);
+    setError('');
+    setSuccessMsg('');
+  };
+
   const handleDemoLogin = async () => {
     setLoading(true);
     setError('');
@@ -344,10 +351,7 @@ export default function LoginPage() {
                 Don&apos;t have an account?{' '}
                 <button
                   type="button"
-                  onClick={() => {
-                    setMode('SIGN_UP');
-                    setError('');
-                  }}
+                  onClick={() => switchMode('SIGN_UP')}
                   className="text-amber-700 hover:text-amber-800 hover:underline font-bold transition-colors"
                 >
                   Sign up
@@ -358,10 +362,7 @@ export default function LoginPage() {
                 Already have an account?{' '}
                 <button
                   type="button"
-                  onClick={() => {
-                    setMode('SIGN_IN');
-                    setError('');
-                  }}
+                  onClick={() => switchMode('SIGN_IN')}
                   className="text-amber-700 hover:text-amber-800 hover:underline font-bold transition-colors"
                 >
                   Sign in
