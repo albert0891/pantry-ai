@@ -163,7 +163,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 flex flex-col items-center justify-center p-4 relative overflow-hidden">
+    <main className="min-h-screen bg-stone-50 flex flex-col items-center justify-center p-4 relative overflow-hidden">
       <div className="z-10 w-full max-w-md">
         <Card className="shadow-2xl border-stone-200 bg-white rounded-2xl">
           <CardHeader className="space-y-3 text-center pb-6">
@@ -177,7 +177,7 @@ export default function LoginPage() {
               />
             </div>
             <CardTitle className="text-2xl font-bold tracking-tight text-stone-800">
-              {AUTH_MODE_COPY[mode].title}
+              <h1>{AUTH_MODE_COPY[mode].title}</h1>
             </CardTitle>
             <CardDescription className="text-stone-500 font-medium">
               {AUTH_MODE_COPY[mode].description}
@@ -376,6 +376,6 @@ export default function LoginPage() {
           </CardFooter>
         </Card>
       </div>
-    </div>
+    </main>
   );
 }

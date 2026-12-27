@@ -631,3 +631,10 @@
 
 - AI recipes can no longer show empty or repeated dietary tags. The strict JSON Schema guarantees that `dietary_tags` is a list of strings, not that the strings are useful, so a blank tag passed validation and drew an empty green pill, and a repeated tag drew twice and broke React's unique `key` rule. `NutritionSchema` now trims the tags and drops blank and repeated ones. The cleanup sits in the schema instead of the component, so every reader of the recipe gets clean data. The prompt, the JSON Schema and the models are unchanged.
   - Verified: lint (0 warnings), `tsc --noEmit`, 209 tests (4 new; 3 of them failed before the fix). In the browser, the `generateRecipe` response was faked inside the page, so nothing reached the server or Groq. With the uncleaned list the dialog showed two empty pills, "High Protein" twice and React's duplicate key error; with the list the schema now returns it shows two pills and no error, at 320, 375 and 1280px, with no sideways scroll. Not seen in a real Groq answer; this is a guard. Nothing was saved.
+
+## 2026-12-27
+
+### Completed:
+
+- The login page now has a `<main>` landmark and a real `<h1>`. Screen reader users often move by landmark or heading, and this page had neither: the outer element was a `<div>`, and shadcn's `CardTitle` is a `<div>` that only looks like a heading. The `<h1>` sits inside `CardTitle` and inherits its style, so the shared card component is unchanged. The heading follows the form: "Pantry AI", "Create Account" or "Verify Email".
+  - Verified: lint (0 warnings), `tsc --noEmit`, 209 tests. In the browser, the card and title have the same position, size and font as before at 320, 375 and 1280px, with no sideways scroll. The page went from 0 to 1 `main` and from 0 to 1 `h1`, and tapping "Sign up" changes the heading to "Create Account". No console errors. "Verify Email" was not opened; it uses the same line of code. Not tested with a real screen reader.
