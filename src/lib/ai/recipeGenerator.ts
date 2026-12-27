@@ -1,6 +1,12 @@
 import { z } from 'zod';
 import { JsonSchema, generateWithFallback, isAiConfigured, parseJsonAnswer } from './client';
 
+// The model can return blank or repeated tags. The UI uses each tag as its React key,
+// so the list must hold only unique, visible text.
+const cleanTags = (tags: string[]): string[] => [
+  ...new Set(tags.map((tag) => tag.trim()).filter(Boolean)),
+];
+
 export const NutritionSchema = z.object({
   calories: z
     .number()
@@ -29,7 +35,7 @@ export const NutritionSchema = z.object({
     .optional()
     .nullable()
     .transform((val) => (val != null ? Math.round(val * 10) / 10 : null)),
-  dietary_tags: z.array(z.string()).default([]),
+  dietary_tags: z.array(z.string()).default([]).transform(cleanTags),
   dietitian_tip: z.string().min(1, 'Dietitian tip is required'),
   healthy_swaps: z.array(z.string()).optional().default([]),
 });

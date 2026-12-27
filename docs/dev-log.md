@@ -624,3 +624,10 @@
 
 - The green message on the login page no longer follows the user to another form. After verifying an email, "Verification successful! Please sign in." stayed on screen when the user tapped "Sign up", so the Create Account form told them to sign in. The two links that change form cleared the error but not the success message. Both now call one `switchMode` function that changes the form and clears both messages, so a new link cannot forget one of them.
   - Verified: lint (0 warnings), `tsc --noEmit`, 205 tests. In the browser, the AWS sign-up and verify responses were faked inside the page, so no request left the machine and no account was created. Before the fix the green message stayed on the Create Account form; after it, the message shows once on the sign-in form after verifying and disappears when the form changes. The red error still clears too. Same result at 320, 375 and 1280px, with no sideways scroll and no console errors. Not tested with a real AWS account.
+
+## 2026-12-26
+
+### Completed:
+
+- AI recipes can no longer show empty or repeated dietary tags. The strict JSON Schema guarantees that `dietary_tags` is a list of strings, not that the strings are useful, so a blank tag passed validation and drew an empty green pill, and a repeated tag drew twice and broke React's unique `key` rule. `NutritionSchema` now trims the tags and drops blank and repeated ones. The cleanup sits in the schema instead of the component, so every reader of the recipe gets clean data. The prompt, the JSON Schema and the models are unchanged.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 209 tests (4 new; 3 of them failed before the fix). In the browser, the `generateRecipe` response was faked inside the page, so nothing reached the server or Groq. With the uncleaned list the dialog showed two empty pills, "High Protein" twice and React's duplicate key error; with the list the schema now returns it shows two pills and no error, at 320, 375 and 1280px, with no sideways scroll. Not seen in a real Groq answer; this is a guard. Nothing was saved.

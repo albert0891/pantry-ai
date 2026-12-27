@@ -102,4 +102,37 @@ describe('NutritionSchema', () => {
     const parsed = NutritionSchema.safeParse(missingProtein);
     expect(parsed.success).toBe(false);
   });
+
+  describe('dietary_tags', () => {
+    const parseTags = (dietary_tags?: unknown) =>
+      NutritionSchema.parse({
+        calories: 300,
+        servings: 1,
+        protein: 20,
+        carbs: 50,
+        fat: 10,
+        dietary_tags,
+        dietitian_tip: 'Simple dish.',
+      }).dietary_tags;
+
+    it('should keep clean tags in their original order', () => {
+      expect(parseTags(['High Protein', 'Low Carb'])).toEqual(['High Protein', 'Low Carb']);
+    });
+
+    it('should drop blank tags and trim the rest', () => {
+      expect(parseTags(['', '   ', ' High Fiber '])).toEqual(['High Fiber']);
+    });
+
+    it('should drop repeated tags, including ones that differ only by spaces', () => {
+      expect(parseTags(['高蛋白', 'Low Carb', '高蛋白 ', 'Low Carb'])).toEqual([
+        '高蛋白',
+        'Low Carb',
+      ]);
+    });
+
+    it('should return an empty list when every tag is blank or the field is missing', () => {
+      expect(parseTags([' '])).toEqual([]);
+      expect(parseTags(undefined)).toEqual([]);
+    });
+  });
 });
