@@ -638,3 +638,10 @@
 
 - The login page now has a `<main>` landmark and a real `<h1>`. Screen reader users often move by landmark or heading, and this page had neither: the outer element was a `<div>`, and shadcn's `CardTitle` is a `<div>` that only looks like a heading. The `<h1>` sits inside `CardTitle` and inherits its style, so the shared card component is unchanged. The heading follows the form: "Pantry AI", "Create Account" or "Verify Email".
   - Verified: lint (0 warnings), `tsc --noEmit`, 209 tests. In the browser, the card and title have the same position, size and font as before at 320, 375 and 1280px, with no sideways scroll. The page went from 0 to 1 `main` and from 0 to 1 `h1`, and tapping "Sign up" changes the heading to "Create Account". No console errors. "Verify Email" was not opened; it uses the same line of code. Not tested with a real screen reader.
+
+## 2026-12-28
+
+### Completed:
+
+- Deleting a ticked item no longer leaves the "Inspire Me" button behind. The page kept the deleted item's id in the selection, so the button still said "Inspire Me (1)" with nothing ticked, and tapping it could only end in an error. The page now works out which selected ids still have an item (`keepExistingIds` in `src/lib/selection/`) each time it renders, instead of cleaning the state in an effect or in the delete handler. That covers every way an item can disappear, such as two entries merging after a move. It checks the full item list, not the search results, so searching keeps the ticks.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 213 tests (4 new). In the browser, the delete was faked inside the page and all other writes were blocked, so the database was not touched. Before the fix, deleting the only ticked item left "Inspire Me (1)". After it, two ticked items show (2), still (2) while searching for something else, (1) after deleting one, and the button is gone after deleting the other. Checked at 320, 375 and 1280px with no sideways scroll and no console errors. The merge case was not tested in the browser.

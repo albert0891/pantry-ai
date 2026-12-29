@@ -9,6 +9,7 @@ import { MobileBottomNav } from '@/components/pantry/MobileBottomNav';
 import { KanbanBoard } from '@/components/pantry/KanbanBoard';
 import { ItemFormDialog, ItemFormData } from '@/components/pantry/ItemFormDialog';
 import { AIRecipeManager } from '@/components/pantry/AIRecipeManager';
+import { keepExistingIds } from '@/lib/selection/keepExistingIds';
 
 export default function DashboardPage() {
   const { items: rawItems, loading, error, addItem, editItem, moveItem, deleteItem } = usePantry();
@@ -28,6 +29,10 @@ export default function DashboardPage() {
   const items = rawItems.filter((item: PantryItem) =>
     item.name.toLowerCase().includes(searchQuery.toLowerCase()),
   );
+
+  // A deleted item leaves its id in the selection. Checked against rawItems, not the search
+  // results, so searching does not drop items the user already ticked.
+  const existingSelectedIds = keepExistingIds(selectedItemIds, rawItems);
 
   // Handlers
   const handleOpenAddDialog = useCallback(() => {
@@ -146,7 +151,7 @@ export default function DashboardPage() {
       />
 
       <AIRecipeManager
-        selectedItemIds={selectedItemIds}
+        selectedItemIds={existingSelectedIds}
         isMyRecipesOpen={isMyRecipesOpen}
         setIsMyRecipesOpen={setIsMyRecipesOpen}
       />
