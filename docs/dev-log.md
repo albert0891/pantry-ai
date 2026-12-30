@@ -645,3 +645,12 @@
 
 - Deleting a ticked item no longer leaves the "Inspire Me" button behind. The page kept the deleted item's id in the selection, so the button still said "Inspire Me (1)" with nothing ticked, and tapping it could only end in an error. The page now works out which selected ids still have an item (`keepExistingIds` in `src/lib/selection/`) each time it renders, instead of cleaning the state in an effect or in the delete handler. That covers every way an item can disappear, such as two entries merging after a move. It checks the full item list, not the search results, so searching keeps the ticks.
   - Verified: lint (0 warnings), `tsc --noEmit`, 213 tests (4 new). In the browser, the delete was faked inside the page and all other writes were blocked, so the database was not touched. Before the fix, deleting the only ticked item left "Inspire Me (1)". After it, two ticked items show (2), still (2) while searching for something else, (1) after deleting one, and the button is gone after deleting the other. Checked at 320, 375 and 1280px with no sideways scroll and no console errors. The merge case was not tested in the browser.
+
+## 2026-12-29
+
+### Completed:
+
+- Pantry AI can now be installed as an app (PWA). Added to a phone's home screen, it gets its own carrot icon and opens without the browser's address bar, which gives more room on a small screen in the kitchen. `src/app/manifest.ts` describes the app, `public/icons/` and `src/app/apple-icon.png` hold the icons, and the phone's status bar takes the header's color. The name, description and two hex colors live in `src/lib/constants/brand.ts`, because a manifest cannot read Tailwind classes. No new packages.
+- The icons were made once from `public/logo.svg` with `sharp` (already installed with Next.js). The rules for remaking them are in `DESIGN.md`.
+- No service worker, so the app still needs a connection. Offline support means deciding what to do with changes made offline, which is a separate piece of work.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 213 tests. Headless Chrome 150 reported no manifest errors and no installability errors. In the browser, the manifest and all icons load at the declared sizes, and the two hex colors match the real header and page colors. The carrot stays inside the circle that Android may crop to. At 320, 375 and 1280px the page is unchanged with no sideways scroll. Not installed on a real phone. Nothing was saved.
