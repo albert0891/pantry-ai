@@ -10,6 +10,7 @@ import { KanbanBoard } from '@/components/pantry/KanbanBoard';
 import { ItemFormDialog, ItemFormData } from '@/components/pantry/ItemFormDialog';
 import { AIRecipeManager } from '@/components/pantry/AIRecipeManager';
 import { keepExistingIds } from '@/lib/selection/keepExistingIds';
+import { toggleInSet } from '@/lib/selection/toggleInSet';
 
 export default function DashboardPage() {
   const { items: rawItems, loading, error, addItem, editItem, moveItem, deleteItem } = usePantry();
@@ -85,12 +86,7 @@ export default function DashboardPage() {
   );
 
   const toggleSelection = useCallback((id: string) => {
-    setSelectedItemIds((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(id)) newSet.delete(id);
-      else newSet.add(id);
-      return newSet;
-    });
+    setSelectedItemIds((prev) => toggleInSet(prev, id));
   }, []);
 
   if (loading)

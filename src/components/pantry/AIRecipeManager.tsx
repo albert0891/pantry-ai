@@ -10,6 +10,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useKeepScreenOn } from '@/hooks/useKeepScreenOn';
 import { usePantry } from '@/hooks/usePantry';
 import { GeneratedRecipe } from '@/lib/ai/recipeGenerator';
+import { RecipeChecklist } from './RecipeChecklist';
 import { RecipeNutritionCard } from './RecipeNutritionCard';
 
 interface AIRecipeManagerProps {
@@ -163,23 +164,13 @@ export function AIRecipeManager({
                   <h3 className="text-lg font-bold text-stone-800 mb-3 border-b border-stone-200 pb-2">
                     🛒 Ingredients
                   </h3>
-                  <ul className="list-disc pl-5 space-y-1.5 text-stone-700 font-medium">
-                    {recipeResult.ingredients.map((ing: string, idx: number) => (
-                      <li key={idx}>{ing}</li>
-                    ))}
-                  </ul>
+                  <RecipeChecklist items={recipeResult.ingredients} className="font-medium" />
                 </div>
                 <div className="bg-stone-50 p-5 rounded-xl border border-stone-200">
                   <h3 className="text-lg font-bold text-stone-800 mb-3 border-b border-stone-200 pb-2">
                     👨‍🍳 Instructions
                   </h3>
-                  <ol className="list-decimal pl-5 space-y-3 text-stone-700 leading-relaxed">
-                    {recipeResult.instructions.map((step: string, idx: number) => (
-                      <li key={idx} className="pl-1">
-                        {step}
-                      </li>
-                    ))}
-                  </ol>
+                  <RecipeChecklist items={recipeResult.instructions} isNumbered />
                 </div>
               </div>
             ) : recipeError ? (
@@ -295,21 +286,17 @@ export function AIRecipeManager({
                         <h4 className="font-bold text-sm text-stone-800 mb-3 border-b border-stone-200 pb-1">
                           Ingredients
                         </h4>
-                        <ul className="text-sm space-y-1.5 text-stone-600">
-                          {recipe.ingredients.map((ing: string, i: number) => (
-                            <li key={i}>• {ing}</li>
-                          ))}
-                        </ul>
+                        <RecipeChecklist items={recipe.ingredients} className="text-sm" />
                       </div>
                       <div className="sm:col-span-2 bg-stone-50 p-4 rounded-xl border border-stone-100">
                         <h4 className="font-bold text-sm text-stone-800 mb-3 border-b border-stone-200 pb-1">
                           Instructions
                         </h4>
-                        <ol className="text-sm space-y-2.5 text-stone-600 list-decimal pl-4">
-                          {recipe.instructions.map((inst: string, i: number) => (
-                            <li key={i}>{inst}</li>
-                          ))}
-                        </ol>
+                        <RecipeChecklist
+                          items={recipe.instructions}
+                          isNumbered
+                          className="text-sm"
+                        />
                       </div>
                     </div>
                   </CardContent>

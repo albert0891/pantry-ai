@@ -663,3 +663,13 @@
   - The logic is in `keepScreenOn` (`src/lib/screen/`), which takes the browser parts as arguments so it can be tested without a browser. `useKeepScreenOn` connects it to React. Browsers drop the lock when the page is hidden, so it is requested again when the user comes back. If the browser refuses (battery saver, for example) or has no such API, nothing breaks and the screen dims as usual.
   - Not held on the board, while a recipe is being generated, after a failed one, or when My Recipes is empty, to save battery.
   - Verified: lint (0 warnings), `tsc --noEmit`, 219 tests (6 new). In headless Chrome with a faked recipe and all writes blocked, a real lock was held while the recipe was open, dropped on close and when another tab came to the front, and taken again on return, at 320, 375 and 1280px. No sideways scroll, no console errors. The in-app browser refuses wake locks; there the recipe opened normally, and My Recipes asked for a lock only when it had a recipe. Not tested on a real phone. Nothing was saved.
+
+## 2026-12-31
+
+### Completed:
+
+- Ingredients and steps in a recipe can now be ticked off while cooking, in a newly generated recipe and in My Recipes. It is easy to lose your place when looking back and forth between the pan and the phone. A tap anywhere on a row ticks it, and another tap unticks it. Every row is at least 44px high, so it works with a messy finger. No new packages.
+  - The four lists shared nothing before; they now use one component, `RecipeChecklist`. It keeps its own ticks, so the recipe dialogs did not get any new state. Each row is a real checkbox inside a label, so the keyboard and screen readers work without extra code. Rows are tracked by position, because a recipe can list the same text twice.
+  - Ticks are not saved: closing the recipe clears them, so the next time starts fresh.
+  - The add-or-remove logic is `toggleInSet` in `src/lib/selection/`. The board's item selection had its own copy and now uses the same function.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 223 tests (4 new). In headless Chrome with faked recipes and all writes blocked, ticking, unticking, the keyboard (Tab and Space), two identical ingredients and reopening all behaved as described, at 320, 375 and 1280px. The shortest row was 44px, no text was cut off, no console errors. Not tested on a real phone or with a real screen reader. Nothing was saved.
