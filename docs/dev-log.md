@@ -654,3 +654,12 @@
 - The icons were made once from `public/logo.svg` with `sharp` (already installed with Next.js). The rules for remaking them are in `DESIGN.md`.
 - No service worker, so the app still needs a connection. Offline support means deciding what to do with changes made offline, which is a separate piece of work.
   - Verified: lint (0 warnings), `tsc --noEmit`, 213 tests. Headless Chrome 150 reported no manifest errors and no installability errors. In the browser, the manifest and all icons load at the declared sizes, and the two hex colors match the real header and page colors. The carrot stays inside the circle that Android may crop to. At 320, 375 and 1280px the page is unchanged with no sideways scroll. Not installed on a real phone. Nothing was saved.
+
+## 2026-12-30
+
+### Completed:
+
+- The phone's screen now stays on while a recipe is open, both a newly generated one and the My Recipes list. Cooking from a phone usually means unlocking it again and again with messy hands. It works by itself, so there is no extra button or setting. It uses the browser's Screen Wake Lock API, so no new package.
+  - The logic is in `keepScreenOn` (`src/lib/screen/`), which takes the browser parts as arguments so it can be tested without a browser. `useKeepScreenOn` connects it to React. Browsers drop the lock when the page is hidden, so it is requested again when the user comes back. If the browser refuses (battery saver, for example) or has no such API, nothing breaks and the screen dims as usual.
+  - Not held on the board, while a recipe is being generated, after a failed one, or when My Recipes is empty, to save battery.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 219 tests (6 new). In headless Chrome with a faked recipe and all writes blocked, a real lock was held while the recipe was open, dropped on close and when another tab came to the front, and taken again on return, at 320, 375 and 1280px. No sideways scroll, no console errors. The in-app browser refuses wake locks; there the recipe opened normally, and My Recipes asked for a lock only when it had a recipe. Not tested on a real phone. Nothing was saved.

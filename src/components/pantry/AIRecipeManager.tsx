@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { useKeepScreenOn } from '@/hooks/useKeepScreenOn';
 import { usePantry } from '@/hooks/usePantry';
 import { GeneratedRecipe } from '@/lib/ai/recipeGenerator';
 import { RecipeNutritionCard } from './RecipeNutritionCard';
@@ -31,6 +32,11 @@ export function AIRecipeManager({
   const [recipeError, setRecipeError] = useState('');
   const [savedRecipeId, setSavedRecipeId] = useState<string | null>(null);
   const [recipeToDelete, setRecipeToDelete] = useState<Recipe | null>(null);
+
+  // People cook from an open recipe, often with messy hands, so the phone should not lock.
+  const isReadingNewRecipe = isRecipeModalOpen && recipeResult !== null;
+  const isReadingSavedRecipes = isMyRecipesOpen && myRecipes.length > 0;
+  useKeepScreenOn(isReadingNewRecipe || isReadingSavedRecipes);
 
   const handleGenerateRecipe = async () => {
     if (selectedItemIds.size === 0) return;
