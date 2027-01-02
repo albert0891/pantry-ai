@@ -23,7 +23,12 @@ import {
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu';
 import { getCategoryDefinition } from '@/lib/constants/categories';
-import { formatCalendarDate, getExpiryStatus } from '@/lib/dates/calendarDate';
+import {
+  describeExpiry,
+  ExpiryStatus,
+  formatCalendarDate,
+  getExpiryStatus,
+} from '@/lib/dates/calendarDate';
 
 interface PantryItemCardProps {
   item: PantryItem;
@@ -36,6 +41,16 @@ interface PantryItemCardProps {
 }
 
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+
+const SELECTED_CARD_STYLE = 'border-amber-400 bg-amber-50';
+
+// Warning colors are kept for items that need attention, so they still stand out.
+const EXPIRY_STYLES: Record<ExpiryStatus, { card: string; text: string }> = {
+  EXPIRED: { card: 'border-rose-300 bg-rose-50', text: 'text-rose-700' },
+  TODAY: { card: 'border-rose-300 bg-rose-50', text: 'text-rose-700' },
+  SOON: { card: 'border-amber-300 bg-amber-50', text: 'text-amber-800' },
+  OK: { card: 'border-stone-200 hover:border-stone-300 bg-white', text: 'text-stone-500' },
+};
 
 export function PantryItemCard({
   item,
@@ -51,26 +66,15 @@ export function PantryItemCard({
   const expiryStatus =
     item.expiryDate && colId === 'IN_PANTRY' ? getExpiryStatus(item.expiryDate) : 'OK';
   const categoryDef = getCategoryDefinition(item.category);
-
-  let borderStyle = 'border-stone-200 hover:border-stone-300';
-  let bgStyle = 'bg-white';
-
-  if (isSelected) {
-    borderStyle = 'border-amber-400';
-    bgStyle = 'bg-amber-50';
-  } else if (expiryStatus === 'EXPIRED' || expiryStatus === 'TODAY') {
-    borderStyle = 'border-rose-300';
-    bgStyle = 'bg-rose-50';
-  } else if (expiryStatus === 'SOON') {
-    borderStyle = 'border-amber-300';
-    bgStyle = 'bg-amber-50';
-  }
+  const expiryStyle = EXPIRY_STYLES[expiryStatus];
+  const isExpiryUrgent = expiryStatus !== 'OK';
+  const expiryDateText = item.expiryDate ? formatCalendarDate(item.expiryDate) : '';
 
   return (
     <div
       className={`relative flex flex-col p-5 rounded-2xl transition-all duration-200 ease-out border ${
         isSelected ? 'shadow-md z-10' : 'shadow-sm hover:shadow-md'
-      } ${borderStyle} ${bgStyle}`}
+      } ${isSelected ? SELECTED_CARD_STYLE : expiryStyle.card}`}
     >
       <div className="flex justify-between items-start gap-3">
         <div className="flex items-start gap-3">
@@ -83,11 +87,6 @@ export function PantryItemCard({
           <div>
             <h3 className="font-bold leading-tight text-stone-800 text-lg">{item.name}</h3>
             <p className="text-sm font-medium text-stone-500 mt-1">Qty: {item.quantity}</p>
-            {item.expiryDate && (
-              <p className="text-[11px] font-bold text-rose-600 mt-1 uppercase tracking-wider">
-                Exp: {formatCalendarDate(item.expiryDate)}
-              </p>
-            )}
           </div>
         </div>
         <Badge
@@ -97,6 +96,16 @@ export function PantryItemCard({
           {categoryDef.icon} {categoryDef.name}
         </Badge>
       </div>
+
+      {/* Below the row above, not inside it, so the badge does not take its width on phones. */}
+      {item.expiryDate && (
+        <p className={`mt-1 pl-8 text-xs font-bold ${expiryStyle.text}`}>
+          {isExpiryUrgent ? describeExpiry(item.expiryDate) : 'Exp:'}{' '}
+          <span className="whitespace-nowrap">
+            {isExpiryUrgent ? `(${expiryDateText})` : expiryDateText}
+          </span>
+        </p>
+      )}
 
       <div className="flex justify-between items-center pt-4 border-t border-stone-100 mt-4">
         <div className="flex gap-1">

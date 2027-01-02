@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   calendarDateToUtc,
+  describeExpiry,
   formatCalendarDate,
   getExpiryStatus,
   getWeekdayName,
@@ -102,6 +103,22 @@ describe('getExpiryStatus', () => {
     expect(getExpiryStatus('2026-03-11', '2026-03-08')).toBe('SOON');
     expect(getExpiryStatus('2026-03-12', '2026-03-08')).toBe('OK');
     vi.unstubAllEnvs();
+  });
+});
+
+describe('describeExpiry', () => {
+  it.each([
+    ['2026-12-28', 'Expired 4 days ago'],
+    ['2026-12-31', 'Expired yesterday'],
+    ['2027-01-01', 'Expires today'],
+    ['2027-01-02', 'Expires tomorrow'],
+    ['2027-01-04', 'Expires in 3 days'],
+  ])('with today 2027-01-01, an expiry of %s reads "%s"', (expiryDate, text) => {
+    expect(describeExpiry(expiryDate, '2027-01-01')).toBe(text);
+  });
+
+  it('uses the device date when no day is given', () => {
+    expect(describeExpiry(localCalendarDate())).toBe('Expires today');
   });
 });
 

@@ -673,3 +673,13 @@
   - Ticks are not saved: closing the recipe clears them, so the next time starts fresh.
   - The add-or-remove logic is `toggleInSet` in `src/lib/selection/`. The board's item selection had its own copy and now uses the same function.
   - Verified: lint (0 warnings), `tsc --noEmit`, 223 tests (4 new). In headless Chrome with faked recipes and all writes blocked, ticking, unticking, the keyboard (Tab and Space), two identical ingredients and reopening all behaved as described, at 320, 375 and 1280px. The shortest row was 44px, no text was cut off, no console errors. Not tested on a real phone or with a real screen reader. Nothing was saved.
+
+## 2027-01-01
+
+### Completed:
+
+- Cards in In Pantry now say how urgent an item is: "Expired 3 days ago", "Expires today", "Expires tomorrow", "Expires in 3 days", with the date after it. Before, the card showed only a date, so the user had to work out the days, and only the card's color told an expired item from one that expires soon. Color alone does not work for color-blind users (WCAG 1.4.1).
+  - Every expiry date used to be red, even one a year away or on an item already eaten. Red is now kept for expired and today, amber for the next 3 days, and gray for the rest. When everything is a warning, nothing is.
+  - The wording comes from `describeExpiry` in `src/lib/dates/calendarDate.ts`, built on the browser's `Intl.RelativeTimeFormat`, so no new package and no hand-written plurals. The card's chain of `if`s became one table, `EXPIRY_STYLES`.
+  - The line moved below the name row. Inside that row, the category badge squeezed it onto three lines at 320px.
+  - Verified: lint (0 warnings), `tsc --noEmit`, 229 tests (6 new). In headless Chrome with faked items and all writes blocked, nine cases (12 days ago up to 4 days ahead, no date, To Buy and Consumed) showed the right words and colors at 320, 375 and 1280px. No sideways scroll, no console errors. At 320px only "Expired 12 days ago" needs a second line. Not tested on a real phone. Nothing was saved.

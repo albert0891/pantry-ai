@@ -64,6 +64,15 @@ export function getExpiryStatus(
   return 'OK';
 }
 
+const RELATIVE_DAY_FORMAT = new Intl.RelativeTimeFormat('en-US', { numeric: 'auto' });
+
+/** The expiry in the words people use: "Expires tomorrow", "Expired 3 days ago". */
+export function describeExpiry(expiryDate: string, today: string = localCalendarDate()): string {
+  const daysLeft = daysBetween(today, expiryDate);
+  const verb = daysLeft < 0 ? 'Expired' : 'Expires';
+  return `${verb} ${RELATIVE_DAY_FORMAT.format(daysLeft, 'day')}`;
+}
+
 /**
  * The day the user is living in, for server code that needs "today". The server
  * clock runs on UTC, which is a different date for part of every day, so the
